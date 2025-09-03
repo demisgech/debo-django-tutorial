@@ -16,9 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+import debug_toolbar
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("schools/",include("schools.urls"))
+    path("schools/",include("schools.urls")),
+    path("news/",include("news.urls")),
+    path("core/", include("core.urls")),
+    path("notes/", include("notes.urls")),
+    path("__debug__/", include(debug_toolbar.urls)),
 ]
 
