@@ -1,10 +1,10 @@
 from django.urls import path, include
 
-from .views import index, login_form, say_hello, user_list
+from .views import CourseDetail, CourseList, course_detail, course_list
 
 urlpatterns = [
-    path("",index),
-    path("users/",user_list),
-    path("hello/",say_hello),
-    path("login/",login_form),
+   # path("courses/",course_list),
+   # path("courses/<int:id>/",course_detail),
+   path("courses/",CourseList.as_view()),
+   path("courses/<int:id>/",CourseDetail.as_view()),
 ]
